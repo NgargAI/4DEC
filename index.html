@@ -98,6 +98,24 @@ figcaption .live{position:absolute;inset:12px 4px 14px}
 .asc-hint{margin:0;font-size:13px;color:rgba(255,245,250,.85);transition:opacity .8s}
 .asc-hint.gone{opacity:0}
 .asc-actions{display:flex;gap:8px;align-items:center}
+.legend{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:720px}
+.legend li{font-size:12.5px;line-height:1.2;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);white-space:nowrap}
+.legend b{font-weight:700;margin-right:3px}
+.sheet{position:absolute;inset:0;z-index:7;display:grid;place-items:center;padding:16px;background:rgba(60,5,35,.45);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s;pointer-events:auto}
+.sheet.on{opacity:1}
+.sheet-card{width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:#4a0f30;border-radius:22px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(90,10,50,.45)}
+.sheet-card h3{margin:0;font:600 italic 28px/1.1 Fraunces,Georgia,serif;color:#b0185f}
+.sheet-sub{margin:6px 0 14px;font-size:15px;color:#7a3a5c}
+.gest{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.gest li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start}
+.gi{width:40px;height:40px;border-radius:12px;background:#ffe3ef;display:grid;place-items:center;font-size:21px}
+.gest b{display:block;font-size:15px;color:#4a0f30}
+.gest li>span:last-child{font-size:14px;line-height:1.4;color:#7a3a5c}
+.sheet-note{margin:14px 0 16px;font-size:13px;color:#9a6080}
+.sheet-btns{display:flex;gap:10px;justify-content:flex-end}
+.pill.solid{background:#d4237a;border-color:#d4237a;color:#fff}
+.pill.ghost{background:transparent;border-color:#e7b3cb;color:#a01a5c}
+.legend[hidden],.sheet[hidden],.asc-hint[hidden]{display:none}
 .pill{height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.55);background:rgba(150,20,80,.32);color:#fff;font:600 14px Outfit,system-ui,sans-serif;cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px)}
 .pill.on{background:#fff;color:#a01a5c;border-color:#fff}
 .pill:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -141,12 +159,30 @@ figcaption .live{position:absolute;inset:12px 4px 14px}
     <div class="asc-top">
       <span class="asc-title">The part I love the most</span>
       <span class="asc-actions">
-      <button class="pill" id="handBtn" type="button">✋ Haath se khelo</button>
+      <button class="pill" id="handBtn" type="button" aria-pressed="false">✨ Magic Hands</button>
       <button class="btn" id="replay" type="button" aria-label="Replay the story"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
       </span>
     </div>
     <div class="cam" id="cam"><video id="camv" playsinline muted></video></div>
     <div class="toast" id="handMsg" role="status"></div>
+    <div class="sheet" id="handSheet" role="dialog" aria-modal="true" aria-labelledby="hsTitle" hidden>
+      <div class="sheet-card">
+        <h3 id="hsTitle">✨ Magic Hands</h3>
+        <p class="sheet-sub">Turn on your camera and play with her photos without touching the screen.</p>
+        <ul class="gest">
+          <li><span class="gi">✋</span><span><b>Move your hand</b>The picture parts around your fingers, like walking through a curtain of hearts.</span></li>
+          <li><span class="gi">🤏</span><span><b>Pinch</b>Touch thumb to finger and it bursts into hearts. Hold the pinch to keep them floating.</span></li>
+          <li><span class="gi">✊</span><span><b>Make a fist</b>Every heart swirls into your hand.</span></li>
+          <li><span class="gi">🖐️</span><span><b>Open your hand</b>Let go, and the photo blooms back to life.</span></li>
+          <li><span class="gi">👋</span><span><b>Swipe left or right</b>A quick wave changes the photo.</span></li>
+        </ul>
+        <p class="sheet-note">Works best with your whole hand in view and good light. Everything stays on this device; nothing is recorded.</p>
+        <div class="sheet-btns">
+          <button class="pill ghost" id="hsLater" type="button">Not now</button>
+          <button class="pill solid" id="hsGo" type="button">Turn on camera</button>
+        </div>
+      </div>
+    </div>
     <button class="nav prev" id="ascPrev" type="button" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="nav next" id="ascNext" type="button" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="asc-msg" id="ascMsg"></div>
@@ -154,6 +190,13 @@ figcaption .live{position:absolute;inset:12px 4px 14px}
       <p class="asc-cap" id="ascCap"></p>
       <div class="dots" id="ascDots"></div>
       <p class="asc-hint" id="ascHint">Tap karke dekh ♡ drag karke bikhra de · swipe for next</p>
+      <ul class="legend" id="legend" hidden aria-label="Hand gestures">
+        <li><b>✋ Move</b> parts the picture</li>
+        <li><b>🤏 Pinch</b> bursts it into hearts</li>
+        <li><b>✊ Fist</b> pulls every heart in</li>
+        <li><b>🖐️ Open</b> makes it bloom</li>
+        <li><b>👋 Swipe</b> changes the photo</li>
+      </ul>
     </div>
   </div>
 </div>
@@ -750,24 +793,38 @@ function burstAt(S, ux, uy, global){
 }
 function burstAll(){ if (A && A.P){ burstAt(A.P, A.P.cols * 0.3, A.P.rows / 2, true); touched(); } }
 
-function stepSet(S, now, F, hold){
-  const n = S.n, d = S.dyn, nf = F.length;
+function stepSet(S, now, F, hold, attr){
+  const n = S.n, d = S.dyn, nf = F.length, H = S.rows;
   let busy = 0;
   for (let i = 0; i < n; i++){
     let px = S.px[i], py = S.py[i], vx = S.vx[i], vy = S.vy[i];
     if (hold && S.free[i] > now - 200) S.free[i] = now + 120 + S.lag[i] * 500;
+    if (attr) S.free[i] = now + 160 + S.lag[i] * 300;
     let g = (now - S.free[i]) / 650; g = g < 0 ? 0 : g > 1 ? 1 : g; g = g * g * (3 - 2 * g);
     const k = S.k[i] * g;
     vx += (S.hx[i] - px) * k; vy += (S.hy[i] - py) * k;
-    for (let j = 0; j < nf; j++){
-      const p = F[j], dx = px - p.x;
-      if (dx > p.R || dx < -p.R) continue;
-      const dy = py - p.y;
-      if (dy > p.R || dy < -p.R) continue;
-      const q = dx * dx + dy * dy;
-      if (q >= p.R2 || q < 1e-6) continue;
-      const dd = Math.sqrt(q), f1 = 1 - dd / p.R, f = f1 * f1;
-      vx += dx / dd * f * p.push + p.vx * f * 0.22; vy += dy / dd * f * p.push + p.vy * f * 0.22;
+    for (let gi = 0; gi < nf; gi++){
+      const G = F[gi];
+      if (px < G.x0 || px > G.x1 || py < G.y0 || py > G.y1) continue;
+      const P = G.pts;
+      for (let j = 0; j < P.length; j++){
+        const p = P[j], dx = px - p.x;
+        if (dx > p.R || dx < -p.R) continue;
+        const dy = py - p.y;
+        if (dy > p.R || dy < -p.R) continue;
+        const q = dx * dx + dy * dy;
+        if (q >= p.R2 || q < 1e-6) continue;
+        const dd = Math.sqrt(q), f1 = 1 - dd / p.R, f = f1 * f1;
+        vx += dx / dd * f * p.push + p.vx * f * p.drag; vy += dy / dd * f * p.push + p.vy * f * p.drag;
+      }
+    }
+    if (attr){
+      // a closed fist pulls everything in, swirling like a little galaxy
+      const ax = attr.x - px, ay = attr.y - py, ad = Math.sqrt(ax * ax + ay * ay) + 0.5;
+      const core = H * 0.11 * (0.35 + 0.65 * S.lag[i]);
+      const pull = ad < core ? 0 : attr.k * Math.min(1, (ad - core) / (H * 0.05) + 0.25);
+      vx += (ax - ay * 0.35) / ad * pull; vy += (ay + ax * 0.35) / ad * pull;
+      vx *= 0.93; vy *= 0.93;
     }
     const damp = 0.962 - 0.1 * g;
     vx *= damp; vy *= damp; px += vx; py += vy;
@@ -799,12 +856,12 @@ function asciiFrame(now){
   const steps = alast ? Math.max(1, Math.min(3, Math.round((now - alast) / 16.67))) : 1;
   alast = now;
   handTick(now);
-  const F = forces(A.P, now), hold = (aptr.down && now - aptr.downT > 220) || hand.pinching;
+  const F = forces(A.P), hold = (aptr.down && now - aptr.downT > 220) || hand.pinching, attr = fistPull(A.P);
   for (let s = 0; s < steps; s++){
-    stepSet(A.P, now, F, hold);
-    if (A.Q) stepSet(A.Q, now, [], false);
+    stepSet(A.P, now, F, hold, attr);
+    if (A.Q) stepSet(A.Q, now, [], false, null);
     aptr.vx *= 0.6; aptr.vy *= 0.6;
-    for (const p of F){ p.vx *= 0.6; p.vy *= 0.6; }
+    for (const G of F) for (const p of G.pts){ p.vx *= 0.6; p.vy *= 0.6; }
   }
   drawHands(now);
   if (A.Q){
@@ -818,7 +875,7 @@ function asciiFrame(now){
   gl.uniform1f(A.loc.uFlick, REDUCE ? 0 : 0.008);
   if (A.Q) drawSet(A.Q, now);
   drawSet(A.P, now);
-  if (!aptr.down && !A.lock && !hand.visible && now - lastInteract > 8500) swipeTo(1);
+  if (!aptr.down && !A.lock && !hand.visible && !hand.starting && sheet.hidden && now - lastInteract > 8500) swipeTo(1);
 }
 
 function setCaption(i){
@@ -903,42 +960,50 @@ $('#ascNext').addEventListener('click', e => { e.stopPropagation(); swipeTo(1); 
 $('#replay').addEventListener('click', e => { e.stopPropagation(); clearTable(); barsFor = null; go(0); });
 setTimeout(() => loadAscii().catch(() => {}), 2500);
 
-/* ---------- hand control (camera) ---------- */
+/* ---------- Magic Hands (camera hand control) ---------- */
 const handBtn = $('#handBtn'), cam = $('#cam'), camv = $('#camv'), handMsg = $('#handMsg'), hcv = $('#hands');
+const sheet = $('#handSheet'), legend = $('#legend');
 const hctx = hcv.getContext('2d');
 const MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
-const TIPS = [4, 8, 12, 16, 20];
-const hand = {on: false, starting: false, lm: null, stream: null, lastT: 0, vt: -1, hands: {}, visible: false, pinching: false, swipeCd: 0};
+const CONN = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+const TIP = new Set([4, 8, 12, 16, 20]);
+const hand = {on: false, starting: false, lm: null, stream: null, vt: -1, hands: {}, visible: false, pinching: false, swipeCd: 0, flashes: []};
 let toastTimer = 0;
 function handToast(text, ms){
   handMsg.textContent = text; handMsg.classList.add('on');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => handMsg.classList.remove('on'), ms || 4500);
 }
 function setHandBtn(label){
-  handBtn.textContent = label || (hand.on ? '✋ Hand mode on' : '✋ Haath se khelo');
+  handBtn.textContent = label || (hand.on ? '✨ Magic Hands · on' : '✨ Magic Hands');
   handBtn.classList.toggle('on', hand.on);
   handBtn.setAttribute('aria-pressed', hand.on);
 }
+function showLegend(on){
+  legend.hidden = !on; ascHint.hidden = on;
+  requestAnimationFrame(() => { if (A && A.P) layoutSet(A.P); });
+}
+function openSheet(){ lastInteract = performance.now(); sheet.hidden = false; requestAnimationFrame(() => sheet.classList.add('on')); $('#hsGo').focus(); }
+function closeSheet(){ sheet.classList.remove('on'); setTimeout(() => { sheet.hidden = true; }, 250); }
 async function startHands(){
   if (hand.on || hand.starting) return;
   if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    handToast('Is page par camera allowed nahi hai. Website wala link Chrome ya Safari mein khol.'); return;
+    handToast('The camera is not allowed on this page. Open the website link in Chrome or Safari.'); return;
   }
-  hand.starting = true; setHandBtn('Camera on ho raha hai…');
+  hand.starting = true; setHandBtn('Starting camera…');
   try {
     hand.stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 640}, height: {ideal: 480}}, audio: false});
   } catch (err){
     hand.starting = false; setHandBtn();
     handToast(err && err.name === 'NotAllowedError'
-      ? 'Camera ki permission nahi mili. Browser mein camera allow karke dobara try kar.'
-      : 'Camera start nahi ho paya. Koi aur app camera use to nahi kar rahi?');
+      ? 'Camera permission was blocked. Allow the camera for this site in your browser settings, then try again.'
+      : 'The camera could not start. Is another app using it?');
     return;
   }
   camv.srcObject = hand.stream;
   try { await camv.play(); } catch (_) {}
   cam.classList.add('on');
   if (!hand.lm){
-    setHandBtn('Hand tracking load ho raha hai…');
+    setHandBtn('Waking up the magic…');
     try {
       const vision = await import(new URL('mediapipe/vision_bundle.mjs', document.baseURI).href);
       const files = await vision.FilesetResolver.forVisionTasks(new URL('mediapipe/wasm', document.baseURI).href);
@@ -948,115 +1013,196 @@ async function startHands(){
       catch (_) { hand.lm = await vision.HandLandmarker.createFromOptions(files, opts('CPU')); }
     } catch (err){
       stopHands();
-      handToast('Hand tracking load nahi ho paya. Internet check karke dobara try kar.');
+      handToast('Hand tracking could not load. Check your internet and try again.');
       return;
     }
   }
   if (!hand.stream) return;
   hand.on = true; hand.starting = false; setHandBtn();
-  hcv.classList.add('on'); resizeHands();
-  ascHint.classList.remove('gone');
-  ascHint.textContent = 'Haath hilao = bikhro · pinch 🤏 = dil ka burst · tez swipe = agli photo';
-  handToast('Apna haath camera ke saamne laa ✋', 3500);
+  hcv.classList.add('on'); resizeHands(); showLegend(true);
+  handToast('Show your hand to the camera ✋', 3000);
 }
 function stopHands(){
   if (hand.stream) hand.stream.getTracks().forEach(t => t.stop());
   hand.stream = null; camv.srcObject = null;
-  hand.on = hand.starting = hand.visible = hand.pinching = false; hand.hands = {};
+  hand.on = hand.starting = hand.visible = hand.pinching = false; hand.hands = {}; hand.flashes = [];
   cam.classList.remove('on'); hcv.classList.remove('on');
   hctx.clearRect(0, 0, hcv.width, hcv.height);
-  setHandBtn();
+  setHandBtn(); showLegend(false);
 }
 function resizeHands(){
   const r = Math.min(devicePixelRatio || 1, 2);
   hcv.width = Math.round(innerWidth * r); hcv.height = Math.round(innerHeight * r);
   hctx.setTransform(r, 0, 0, r, 0, 0);
 }
-// camera frame (normalised, unmirrored) -> screen px; the middle of the frame covers the whole screen so it is easy to reach the edges
-function toScreen(p){
-  return [(1 - p.x - 0.12) / 0.76 * innerWidth, (p.y - 0.1) / 0.8 * innerHeight];
+// camera frame (normalised, unmirrored) -> screen px; the middle of the frame covers the whole screen so the edges are easy to reach
+function toScreen(p){ return [(1 - p.x - 0.12) / 0.76 * innerWidth, (p.y - 0.1) / 0.8 * innerHeight]; }
+function toUnitsXY(S, x, y){ return [(x - S.ox) / S.sc, (y - S.oy) / S.sc]; }
+function flash(text, x, y){ hand.flashes.push({text, x, y, t: performance.now()}); }
+function bloomAt(S, ux, uy){
+  const H = S.rows, now = performance.now();
+  for (let i = 0; i < S.n; i++){
+    let dx = S.px[i] - ux, dy = S.py[i] - uy, d = Math.hypot(dx, dy);
+    if (d < 1e-3){ const a = Math.random() * 6.283; dx = Math.cos(a); dy = Math.sin(a); d = 1; }
+    const sp = H * (0.01 + Math.random() * 0.016), sw = (Math.random() - 0.5) * 0.8;
+    S.vx[i] = (dx / d - dy / d * sw) * sp; S.vy[i] = (dy / d + dx / d * sw) * sp;
+    S.ang[i] += (Math.random() - 0.5) * 3;
+    S.free[i] = now + 90 + S.lag[i] * 420;
+  }
+}
+function bigBurst(S, ux, uy){
+  const H = S.rows, now = performance.now(), reach = H * 0.3;
+  for (let i = 0; i < S.n; i++){
+    let dx = S.px[i] - ux, dy = S.py[i] - uy, d = Math.hypot(dx, dy);
+    if (d < 1e-3){ const a = Math.random() * 6.283; dx = Math.cos(a); dy = Math.sin(a); d = 1; }
+    const m = Math.exp(-d / reach);
+    if (m < 0.04) continue;
+    const sp = H * 0.05 * m * (0.6 + Math.random()), sw = (Math.random() - 0.5) * 0.8;
+    S.vx[i] += (dx / d - dy / d * sw) * sp; S.vy[i] += (dy / d + dx / d * sw) * sp;
+    S.ang[i] += (Math.random() - 0.5) * 3;
+    S.free[i] = Math.max(S.free[i], now + 150 + S.lag[i] * 650 * m);
+  }
 }
 function handTick(now){
-  if (!hand.on || !hand.lm || camv.readyState < 2) return;
-  if (now - hand.lastT < 30 || camv.currentTime === hand.vt) return;
-  hand.lastT = now; hand.vt = camv.currentTime;
+  if (!hand.on || !hand.lm || camv.readyState < 2 || camv.currentTime === hand.vt) return;
+  hand.vt = camv.currentTime;
   let res;
   try { res = hand.lm.detectForVideo(camv, now); } catch (_) { return; }
   const seen = {};
   (res.landmarks || []).forEach((lm, k) => {
     const key = (res.handedness && res.handedness[k] && res.handedness[k][0] && res.handedness[k][0].categoryName) || ('h' + k);
     seen[key] = true;
-    const H = hand.hands[key] || (hand.hands[key] = {pts: [], pinch: false, palm: null, pvx: 0, t: now});
-    const size = Math.hypot(lm[0].x - lm[9].x, lm[0].y - lm[9].y) || 0.1;
-    const ids = TIPS.concat([9]);
-    const dtF = Math.max(1, (now - H.t) / 16.7);
-    ids.forEach((id, j) => {
-      let [x, y] = toScreen(id === 9 ? {x: (lm[0].x + lm[5].x + lm[17].x + lm[9].x) / 4, y: (lm[0].y + lm[5].y + lm[17].y + lm[9].y) / 4} : lm[id]);
-      const o = H.pts[j];
-      if (o){ const nx = o.x + (x - o.x) * 0.6, ny = o.y + (y - o.y) * 0.6; o.vx = (nx - o.x) / dtF; o.vy = (ny - o.y) / dtF; o.x = nx; o.y = ny; }
-      else H.pts[j] = {x, y, vx: 0, vy: 0, palm: id === 9};
-    });
-    const palm = H.pts[5];
-    // pinch: thumb tip close to index tip
-    const pd = Math.hypot(lm[4].x - lm[8].x, lm[4].y - lm[8].y) / size;
-    if (!H.pinch && pd < 0.32){
-      H.pinch = true;
-      const mx = (H.pts[0].x + H.pts[1].x) / 2, my = (H.pts[0].y + H.pts[1].y) / 2;
-      if (A && A.P) burstAt(A.P, (mx - A.P.ox) / A.P.sc, (my - A.P.oy) / A.P.sc, false);
-      H.heartT = now; H.hx = mx; H.hy = my;
-    } else if (H.pinch && pd > 0.5) H.pinch = false;
-    // quick sideways sweep of an open hand changes the photo
-    const vxs = palm.vx * 60;  // px per second (approx.)
-    H.pvx = H.pvx * 0.5 + vxs * 0.5;
-    if (!H.pinch && Math.abs(H.pvx) > innerWidth * 2.4 && now > hand.swipeCd){
-      hand.swipeCd = now + 1400; swipeTo(H.pvx < 0 ? 1 : -1);
+    const h = hand.hands[key] || (hand.hands[key] = {p: [], fist: false, pinch: false, fistT: 0, pvx: 0, t: now, palm: null});
+    const dtF = Math.max(0.5, (now - h.t) / 16.7);
+    for (let i = 0; i < 21; i++){
+      const [x, y] = toScreen(lm[i]), o = h.p[i];
+      if (o){ const nx = o.x + (x - o.x) * 0.78, ny = o.y + (y - o.y) * 0.78; o.vx = (nx - o.x) / dtF; o.vy = (ny - o.y) / dtF; o.x = nx; o.y = ny; }
+      else h.p[i] = {x, y, vx: 0, vy: 0};
     }
-    H.t = now;
+    const d = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y);
+    const size = d(0, 9) || 0.1;
+    let curled = 0;
+    for (const [tip, mcp] of [[8, 5], [12, 9], [16, 13], [20, 17]]) if (d(tip, 0) < d(mcp, 0) * 1.15) curled++;
+    const isFist = curled >= 3;
+    const palm = [0, 5, 9, 13, 17].reduce((acc, i) => [acc[0] + h.p[i].x / 5, acc[1] + h.p[i].y / 5], [0, 0]);
+    const S = A && A.P;
+    // fist: pull everything in; opening the hand again makes it bloom back
+    if (isFist && !h.fist){ h.fist = true; h.fistT = now; flash('Pulling you closer…', palm[0], palm[1]); }
+    else if (!isFist && h.fist){
+      h.fist = false;
+      if (S && now - h.fistT > 250){ const [ux, uy] = toUnitsXY(S, palm[0], palm[1]); bloomAt(S, ux, uy); flash('Bloom!', palm[0], palm[1]); }
+    }
+    // pinch: thumb meets index while the middle finger stays open
+    const pinchD = d(4, 8) / size, middleOpen = d(12, 0) > d(9, 0) * 1.35;
+    if (!h.fist && middleOpen && !h.pinch && pinchD < 0.3){
+      h.pinch = true;
+      const mx = (h.p[4].x + h.p[8].x) / 2, my = (h.p[4].y + h.p[8].y) / 2;
+      if (S){ const [ux, uy] = toUnitsXY(S, mx, my); bigBurst(S, ux, uy); }
+      h.heartT = now; h.hx = mx; h.hy = my; flash('Heart burst!', mx, my - 40);
+    } else if (h.pinch && (pinchD > 0.48 || h.fist)) h.pinch = false;
+    // quick sideways sweep of an open hand changes the photo
+    if (h.palm){
+      const v = (palm[0] - h.palm[0]) / Math.max(8, now - h.t) * 1000;
+      h.pvx = h.pvx * 0.35 + v * 0.65;
+      h.fastN = Math.abs(v) > innerWidth * 1.3 && Math.sign(v) === Math.sign(h.pvx) ? (h.fastN || 0) + 1 : 0;
+      if (!h.fist && !h.pinch && h.fastN >= 2 && Math.abs(h.pvx) > innerWidth * 1.6 && now > hand.swipeCd){
+        hand.swipeCd = now + 1100; swipeTo(h.pvx < 0 ? 1 : -1);
+        flash(h.pvx < 0 ? 'Next photo →' : '← Previous photo', palm[0], palm[1] - 60);
+      }
+    }
+    h.palm = palm; h.t = now;
   });
-  for (const key in hand.hands) if (!seen[key] && now - hand.hands[key].t > 250) delete hand.hands[key];
-  hand.visible = Object.keys(hand.hands).length > 0;
-  hand.pinching = Object.values(hand.hands).some(h => h.pinch);
+  for (const key in hand.hands) if (!seen[key] && now - hand.hands[key].t > 220) delete hand.hands[key];
+  const hs = Object.values(hand.hands);
+  hand.visible = hs.length > 0;
+  hand.pinching = hs.some(h => h.pinch);
   if (hand.visible){ lastInteract = now; if (!hintTimer2) touched(); }
 }
-// pointer + fingertips -> force points in the portrait's units
-function forces(S, now){
+// mouse/touch pointer + every joint and bone of each open hand -> force fields in the portrait's units
+function forces(S){
   const F = [], H = S.rows;
-  if (aptr.active) F.push({x: aptr.x, y: aptr.y, vx: aptr.vx, vy: aptr.vy, R: H * 0.085, R2: (H * 0.085) ** 2, push: H * 0.0035});
+  if (aptr.active){
+    const R = H * 0.085;
+    F.push({x0: aptr.x - R, x1: aptr.x + R, y0: aptr.y - R, y1: aptr.y + R,
+      pts: [{x: aptr.x, y: aptr.y, vx: aptr.vx, vy: aptr.vy, R, R2: R * R, push: H * 0.0035, drag: 0.22}]});
+  }
   for (const key in hand.hands){
-    for (const p of hand.hands[key].pts){
-      if (!p) continue;
-      const R = H * (p.palm ? 0.11 : 0.065);
-      F.push({x: (p.x - S.ox) / S.sc, y: (p.y - S.oy) / S.sc, vx: p.vx / S.sc, vy: p.vy / S.sc, R, R2: R * R, push: H * (p.palm ? 0.003 : 0.004)});
-    }
+    const h = hand.hands[key];
+    if (h.fist || h.p.length < 21) continue;
+    const pts = []; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    const add = (sx, sy, vx, vy, r, push) => {
+      const x = (sx - S.ox) / S.sc, y = (sy - S.oy) / S.sc, R = H * r;
+      pts.push({x, y, vx: vx / S.sc, vy: vy / S.sc, R, R2: R * R, push: H * push, drag: 0.42});
+      if (x - R < x0) x0 = x - R; if (x + R > x1) x1 = x + R; if (y - R < y0) y0 = y - R; if (y + R > y1) y1 = y + R;
+    };
+    for (let i = 0; i < 21; i++){ const p = h.p[i]; add(p.x, p.y, p.vx, p.vy, TIP.has(i) ? 0.08 : 0.06, TIP.has(i) ? 0.008 : 0.006); }
+    for (const [a, b] of CONN){ const p = h.p[a], q = h.p[b]; add((p.x + q.x) / 2, (p.y + q.y) / 2, (p.vx + q.vx) / 2, (p.vy + q.vy) / 2, 0.055, 0.006); }
+    F.push({x0, x1, y0, y1, pts});
   }
   return F;
 }
-function drawHands(now){
-  if (!hand.on) return;
-  hctx.clearRect(0, 0, innerWidth, innerHeight);
+function fistPull(S){
   for (const key in hand.hands){
     const h = hand.hands[key];
-    h.pts.forEach(p => {
-      if (!p) return;
-      const r = p.palm ? 20 : 9;
-      const g = hctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 2.2);
-      g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(0.45, 'rgba(255,170,210,.7)'); g.addColorStop(1, 'rgba(255,120,180,0)');
-      hctx.fillStyle = g; hctx.beginPath(); hctx.arc(p.x, p.y, r * 2.2, 0, 6.283); hctx.fill();
-    });
-    if (h.heartT && now - h.heartT < 700){
-      const k = (now - h.heartT) / 700, s = 26 + k * 40;
-      hctx.save(); hctx.globalAlpha = 1 - k; hctx.fillStyle = '#fff';
-      const x = h.hx, y = h.hy - s * 0.6;
-      hctx.beginPath(); hctx.moveTo(x, y + s * 0.3);
-      hctx.bezierCurveTo(x, y, x - s * 0.5, y - s * 0.1, x - s * 0.5, y + s * 0.25);
-      hctx.bezierCurveTo(x - s * 0.5, y + s * 0.55, x - s * 0.1, y + s * 0.75, x, y + s);
-      hctx.bezierCurveTo(x + s * 0.1, y + s * 0.75, x + s * 0.5, y + s * 0.55, x + s * 0.5, y + s * 0.25);
-      hctx.bezierCurveTo(x + s * 0.5, y - s * 0.1, x, y, x, y + s * 0.3);
-      hctx.fill(); hctx.restore();
+    if (h.fist && h.palm){ const [x, y] = toUnitsXY(S, h.palm[0], h.palm[1]); return {x, y, k: S.rows * 0.0042}; }
+  }
+  return null;
+}
+function heartPathAt(c, x, y, s){
+  c.beginPath(); c.moveTo(x, y + s * 0.3);
+  c.bezierCurveTo(x, y, x - s * 0.5, y - s * 0.1, x - s * 0.5, y + s * 0.25);
+  c.bezierCurveTo(x - s * 0.5, y + s * 0.55, x - s * 0.1, y + s * 0.75, x, y + s);
+  c.bezierCurveTo(x + s * 0.1, y + s * 0.75, x + s * 0.5, y + s * 0.55, x + s * 0.5, y + s * 0.25);
+  c.bezierCurveTo(x + s * 0.5, y - s * 0.1, x, y, x, y + s * 0.3);
+}
+function drawHands(now){
+  if (!hand.on) return;
+  const c = hctx;
+  c.clearRect(0, 0, innerWidth, innerHeight);
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  for (const key in hand.hands){
+    const h = hand.hands[key], P = h.p;
+    if (P.length < 21) continue;
+    // glowing skeleton
+    for (const [w, col] of [[14, 'rgba(255,120,180,.28)'], [6, 'rgba(255,190,220,.55)'], [2.2, 'rgba(255,255,255,.95)']]){
+      c.lineWidth = w; c.strokeStyle = col; c.beginPath();
+      for (const [a, b] of CONN){ c.moveTo(P[a].x, P[a].y); c.lineTo(P[b].x, P[b].y); }
+      c.stroke();
+    }
+    for (let i = 0; i < 21; i++){
+      const p = P[i], r = TIP.has(i) ? 11 : 4;
+      if (TIP.has(i)){
+        const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 2.4);
+        g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.4, 'rgba(255,170,210,.75)'); g.addColorStop(1, 'rgba(255,110,175,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, r * 2.4, 0, 6.283); c.fill();
+      } else { c.fillStyle = '#fff'; c.beginPath(); c.arc(p.x, p.y, r, 0, 6.283); c.fill(); }
+    }
+    if (h.fist && h.palm){
+      const k = (now % 900) / 900, rr = 30 + k * 50;
+      c.lineWidth = 3; c.strokeStyle = `rgba(255,255,255,${1 - k})`;
+      c.beginPath(); c.arc(h.palm[0], h.palm[1], rr, 0, 6.283); c.stroke();
+    }
+    if (h.heartT && now - h.heartT < 800){
+      const k = (now - h.heartT) / 800, s = 30 + k * 60;
+      c.save(); c.globalAlpha = 1 - k; c.fillStyle = '#fff';
+      heartPathAt(c, h.hx, h.hy - s * 0.6, s); c.fill(); c.restore();
     }
   }
+  hand.flashes = hand.flashes.filter(f => now - f.t < 1100);
+  for (const f of hand.flashes){
+    const k = (now - f.t) / 1100;
+    c.save(); c.globalAlpha = k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85;
+    c.font = '600 italic 26px Fraunces, Georgia, serif'; c.textAlign = 'center';
+    c.shadowColor = 'rgba(150,10,80,.9)'; c.shadowBlur = 16; c.fillStyle = '#fff';
+    const x = Math.max(110, Math.min(innerWidth - 110, f.x)), y = Math.max(90, f.y - 30 - k * 40);
+    c.fillText(f.text, x, y); c.restore();
+  }
 }
-handBtn.addEventListener('click', e => { e.stopPropagation(); if (hand.on || hand.starting) stopHands(); else startHands(); });
+handBtn.addEventListener('click', e => { e.stopPropagation(); if (hand.on || hand.starting) stopHands(); else openSheet(); });
+$('#hsGo').addEventListener('click', e => { e.stopPropagation(); closeSheet(); startHands(); });
+$('#hsLater').addEventListener('click', e => { e.stopPropagation(); closeSheet(); });
+sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
 addEventListener('resize', resizeHands);
 addEventListener('pagehide', stopHands);
 
