@@ -78,6 +78,33 @@ figcaption .live{position:absolute;inset:12px 4px 14px}
 .txt p.big{font-weight:700;font-size:1.3em;margin:.2em 0 .5em}
 @media(min-aspect-ratio:5/4){.letter{flex-direction:row;gap:clamp(24px,4vw,56px)}.lp{width:min(44vw,560px)}.txt{text-align:left;max-width:min(40vw,500px);font-size:clamp(16px,1.6vw,22px)}}
 .letter.solo .txt{text-align:center;max-width:min(86vw,660px);font-size:clamp(17px,min(4.7vw,2.7vh),27px)}
+.sky.velvet{background:radial-gradient(110% 75% at 50% 28%,#5a1a3c 0%,#33102a 42%,#170610 78%,#0d0309 100%)}
+.keep{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;padding:clamp(18px,4vh,40px) max(5vw,16px) clamp(14px,3vh,28px);gap:clamp(10px,2.2vh,22px);opacity:0;transition:opacity 1s}
+.keep.on{opacity:1}
+.keep-head{text-align:center;max-width:760px}
+.keep-head h2{margin:0;font:600 italic clamp(30px,7.4vw,56px)/1.05 Fraunces,Georgia,serif;color:#ffe6c2;text-wrap:balance;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.keep-head p{margin:10px 0 0;font:400 clamp(16px,4vw,22px)/1.35 Kalam,cursive;color:rgba(255,238,220,.86)}
+.keep-main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,26px)}
+.kbox{position:relative;height:min(50vh,124vw,640px);aspect-ratio:2/3;border-radius:20px;overflow:hidden;background:#2a0b1c;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,215,150,.38),0 0 80px rgba(255,170,110,.16);opacity:0;transform:translateY(18px) scale(.96);transition:opacity 1.6s,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.kbox.on{opacity:1;transform:none}
+.kbox::after{content:'';position:absolute;inset:9px;border:1px solid rgba(255,222,170,.6);border-radius:13px;pointer-events:none;box-shadow:inset 0 0 70px rgba(25,4,14,.6)}
+.kzoom{position:absolute;inset:0;--z:1;transition:transform 2.2s cubic-bezier(.45,0,.2,1),transform-origin 2.2s cubic-bezier(.45,0,.2,1)}
+.kzoom img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.06) contrast(1.04) brightness(.97)}
+.kring{position:absolute;border-radius:50%;border:calc(2.4px / var(--z)) solid rgba(255,224,165,.95);box-shadow:0 0 calc(20px / var(--z)) rgba(255,196,120,.85),inset 0 0 calc(20px / var(--z)) rgba(255,196,120,.45);opacity:0;transform:scale(1.1);transition:opacity 1s,transform 1s}
+.kring.on{opacity:1;transform:none;animation:kpulse 2.6s ease-in-out infinite}
+.kring.soft{opacity:.75}
+@keyframes kpulse{50%{box-shadow:0 0 calc(34px / var(--z)) rgba(255,210,140,1),inset 0 0 calc(26px / var(--z)) rgba(255,200,120,.65)}}
+.keep .w{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(8px);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+#stage.paused .keep .w{animation-play-state:paused}
+.kt{display:grid;width:min(100%,520px);text-align:center}
+.kt>div{grid-area:1/1;opacity:0;transform:translateY(12px);transition:opacity 1.1s,transform 1.1s;pointer-events:none}
+.kt>div.on{opacity:1;transform:none;pointer-events:auto}
+.kt h3{margin:0;font:600 italic clamp(24px,6vw,36px)/1.1 Fraunces,Georgia,serif;color:#ffd9a6}
+.kt p{margin:8px 0 0;font:400 clamp(17px,4.4vw,23px)/1.4 Kalam,cursive;color:#fff3e8}
+.kt .again{margin-top:18px}
+#stage.paused .kring.on{animation-play-state:paused}
+@media(min-aspect-ratio:5/4){.keep-main{flex-direction:row;gap:clamp(28px,5vw,80px)}.kbox{height:min(68vh,700px)}.kt{text-align:left}}
+@media(prefers-reduced-motion:reduce){.kzoom{transition:none}.kring.on{animation:none}}
 .sky.pink{background:radial-gradient(130% 90% at 50% 108%,#ffd6e6 0%,#ffa6c8 26%,#f472a6 50%,#d04a8b 74%,#94215f 100%)}
 #stage[data-theme=pink] .txt{text-shadow:0 2px 14px rgba(120,10,65,.7)}
 #gl{position:absolute;inset:0;width:100%;height:100%;z-index:3;display:none;touch-action:none;cursor:crosshair;outline:none}
@@ -140,6 +167,7 @@ figcaption .live{position:absolute;inset:12px 4px 14px}
   <div class="sky rose" data-t="rose"></div>
   <div class="sky blue" data-t="blue"></div>
   <div class="sky pink" data-t="pink"></div>
+  <div class="sky velvet" data-t="velvet"></div>
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="grain"></div>
   <div class="top off" id="top">
@@ -160,7 +188,7 @@ figcaption .live{position:absolute;inset:12px 4px 14px}
       <span class="asc-title">The part I love the most</span>
       <span class="asc-actions">
       <button class="pill" id="handBtn" type="button" aria-pressed="false">✨ Magic Hands</button>
-      <button class="btn" id="replay" type="button" aria-label="Replay the story"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+      <button class="btn" id="toKeep" type="button" aria-label="One more thing" title="One more thing"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
       </span>
     </div>
     <div class="cam" id="cam"><video id="camv" playsinline muted></video></div>
@@ -287,9 +315,25 @@ for (const ch of STORY.chapters){
   scenes.push({kind: 'collage', theme: ch.theme, dur: 7000, ch});
 }
 const FIN = STORY.finale;
+const KEEP = {
+  title: "Things I'll always keep",
+  sub: 'Some things can never leave me, even if I wanted them to.',
+  src: 'img/keep.jpg',
+  items: [
+    {title: 'The evil eye', line: 'It has watched over me every single day. It still does.',
+     ring: [0.265, 0.365, 0.40, 0.68], focus: [0.27, 0.40, 1.45]},
+    {title: 'Half a heart', line: 'One half stays with me. The other half was always yours.',
+     ring: [0.556, 0.605, 0.24, 0.20], focus: [0.57, 0.55, 2.1]},
+    {title: 'Our fingerprints', line: 'Yours and mine, pressed into one heart. Some things stay together, no matter what.',
+     ring: [0.559, 0.831, 0.50, 0.28], focus: [0.56, 0.80, 1.85]}
+  ],
+  end: ['These stay with me, always.', 'Wherever I go, a little part of you comes with me. \u2764\uFE0F']
+};
 scenes.push({kind: 'chapter', theme: FIN.theme, dur: 4400, ch: FIN});
 scenes.push({kind: 'letter', theme: FIN.theme, dur: letterDur(FIN.letter), ch: FIN});
 scenes.push({kind: 'ascii', theme: FIN.theme, dur: Infinity, ch: FIN});
+scenes.push({kind: 'keep', theme: 'velvet', dur: Infinity});
+{ const im = new Image(); im.src = KEEP.src; }
 
 for (const ch of STORY.chapters) for (const s of (ch.slides || [ch.letter])){ const im = new Image(); im.src = s.src; }
 
@@ -521,6 +565,7 @@ function go(n){
   else if (prev && onTable(prev.kind)) setTimeout(() => { if (!onTable(scenes[idx].kind)) clearTable(); }, 800);
   if (sc.kind !== 'letter' && letterEl){ const old = letterEl; letterEl = null; old.style.opacity = 0; setTimeout(() => old.remove(), 800); }
   if (prev && prev.kind === 'ascii' && sc.kind !== 'ascii') leaveAscii();
+  if (sc.kind !== 'keep' && keepEl){ const old = keepEl; keepEl = null; old.classList.remove('on'); setTimeout(() => old.remove(), 900); }
 
   if (sc.kind === 'title'){
     showCard(box => {
@@ -540,6 +585,7 @@ function go(n){
   else if (sc.kind === 'collage') enterCollage(sc);
   else if (sc.kind === 'letter') enterLetter(sc);
   else if (sc.kind === 'ascii'){ hideCard(); enterAscii(); }
+  else if (sc.kind === 'keep'){ hideCard(); enterKeep(); }
   paintBars();
 }
 
@@ -572,13 +618,14 @@ function tick(now){
   }
   drawBg(dt);
   if (idx >= 0 && scenes[idx].kind === 'ascii') asciiFrame(now);
+  if (idx >= 0 && scenes[idx].kind === 'keep' && !paused) keepFrame();
   requestAnimationFrame(tick);
 }
 
 /* ---------- background lights ---------- */
 const ctx = cv.getContext('2d');
 let parts = [], pal = ['255,236,210'], dpr = 1, fall = false;
-const PALS = {night: ['200,190,255', '255,230,250', '160,170,255'], sun: ['255,226,170', '255,190,160', '255,240,220', '255,170,190'], rose: ['255,200,220', '255,160,200', '255,235,240'], blue: ['190,215,255', '220,235,255', '160,190,240'], pink: ['255,255,255', '255,214,232', '255,170,205', '255,230,240']};
+const PALS = {night: ['200,190,255', '255,230,250', '160,170,255'], sun: ['255,226,170', '255,190,160', '255,240,220', '255,170,190'], rose: ['255,200,220', '255,160,200', '255,235,240'], blue: ['190,215,255', '220,235,255', '160,190,240'], pink: ['255,255,255', '255,214,232', '255,170,205', '255,230,240'], velvet: ['255,214,150', '255,236,200', '255,190,130', '255,200,210']};
 function setPalette(t){ pal = PALS[t] || PALS.night; fall = t === 'blue'; }
 function spawn(p, anywhere){
   p.x = Math.random(); p.y = anywhere ? Math.random() : fall ? -0.08 : 1.08;
@@ -875,7 +922,10 @@ function asciiFrame(now){
   gl.uniform1f(A.loc.uFlick, REDUCE ? 0 : 0.008);
   if (A.Q) drawSet(A.Q, now);
   drawSet(A.P, now);
-  if (!aptr.down && !A.lock && !hand.visible && !hand.starting && sheet.hidden && now - lastInteract > 8500) swipeTo(1);
+  if (!aptr.down && !A.lock && !hand.visible && !hand.starting && sheet.hidden && now - lastInteract > 8500){
+    if (A.cur === asciiData.length - 1 && !hand.on){ lastInteract = now; go(idx + 1); }
+    else swipeTo(1);
+  }
 }
 
 function setCaption(i){
@@ -957,7 +1007,7 @@ gc.addEventListener('pointercancel', aup);
 gc.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') aptr.active = false; });
 $('#ascPrev').addEventListener('click', e => { e.stopPropagation(); swipeTo(-1); touched(); });
 $('#ascNext').addEventListener('click', e => { e.stopPropagation(); swipeTo(1); touched(); });
-$('#replay').addEventListener('click', e => { e.stopPropagation(); clearTable(); barsFor = null; go(0); });
+$('#toKeep').addEventListener('click', e => { e.stopPropagation(); go(idx + 1); });
 setTimeout(() => loadAscii().catch(() => {}), 2500);
 
 /* ---------- Magic Hands (camera hand control) ---------- */
@@ -1206,15 +1256,78 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) clos
 addEventListener('resize', resizeHands);
 addEventListener('pagehide', stopHands);
 
+/* ---------- keepsakes: things I'll always keep ---------- */
+let keepEl = null;
+function enterKeep(){
+  if (keepEl) keepEl.remove();
+  const el = document.createElement('section'); el.className = 'keep'; el.setAttribute('aria-label', KEEP.title);
+  const head = document.createElement('header'); head.className = 'keep-head';
+  const h = document.createElement('h2'); let d = words(h, KEEP.title, 200);
+  const p = document.createElement('p'); words(p, KEEP.sub, d + 300);
+  head.append(h, p);
+  const main = document.createElement('div'); main.className = 'keep-main';
+  const box = document.createElement('div'); box.className = 'kbox';
+  const zoom = document.createElement('div'); zoom.className = 'kzoom';
+  const img = document.createElement('img'); img.src = KEEP.src; img.alt = 'An evil-eye bead bracelet, a half-heart pendant on a chain, and a paper heart with two fingerprints';
+  zoom.appendChild(img);
+  KEEP.items.forEach(it => {
+    const r = document.createElement('i'); r.className = 'kring';
+    const [cx, cy, w, hh] = it.ring;
+    r.style.cssText = `left:${(cx - w / 2) * 100}%;top:${(cy - hh / 2) * 100}%;width:${w * 100}%;height:${hh * 100}%`;
+    zoom.appendChild(r);
+  });
+  box.appendChild(zoom);
+  const kt = document.createElement('div'); kt.className = 'kt'; kt.setAttribute('aria-live', 'polite');
+  KEEP.items.forEach(it => {
+    const b = document.createElement('div');
+    const t = document.createElement('h3'); t.textContent = it.title;
+    const l = document.createElement('p'); l.textContent = it.line;
+    b.append(t, l); kt.appendChild(b);
+  });
+  const fin = document.createElement('div'); fin.className = 'kend';
+  const f1 = document.createElement('h3'); f1.textContent = KEEP.end[0];
+  const f2 = document.createElement('p'); f2.textContent = KEEP.end[1];
+  const again = document.createElement('button'); again.type = 'button'; again.className = 'again'; again.textContent = 'Play our story again';
+  again.addEventListener('click', e => { e.stopPropagation(); clearTable(); barsFor = null; go(0); });
+  fin.append(f1, f2, again); kt.appendChild(fin);
+  main.append(box, kt);
+  el.append(head, main);
+  stage.appendChild(el);
+  keepEl = el; el._step = -2;
+  requestAnimationFrame(() => el.classList.add('on'));
+}
+function keepFocus(el, fx, fy, z){
+  const zoom = el.querySelector('.kzoom');
+  const tx = Math.min(fx * (z - 1), Math.max((1 - fx) * (1 - z), 0.5 - fx));
+  const ty = Math.min(fy * (z - 1), Math.max((1 - fy) * (1 - z), 0.5 - fy));
+  zoom.style.transformOrigin = `${fx * 100}% ${fy * 100}%`;
+  zoom.style.transform = `translate(${tx * 100}%, ${ty * 100}%) scale(${z})`;
+  zoom.style.setProperty('--z', z);
+}
+// timeline: overview, then each keepsake in turn, then everything together with the closing words
+function keepFrame(){
+  const el = keepEl; if (!el) return;
+  const t = elapsed, n = KEEP.items.length, START = REDUCE ? 400 : 3200, EACH = 5200;
+  let step = t < 700 ? -2 : t < START ? -1 : Math.min(n, Math.floor((t - START) / EACH));
+  if (step === el._step) return;
+  el._step = step;
+  el.querySelector('.kbox').classList.toggle('on', step >= -1);
+  const rings = el.querySelectorAll('.kring'), blocks = el.querySelectorAll('.kt > div');
+  rings.forEach((r, i) => { r.classList.toggle('on', step === i || step === n); r.classList.toggle('soft', step === n); });
+  blocks.forEach((b, i) => b.classList.toggle('on', i === step));
+  if (step >= 0 && step < n){ const [fx, fy, z] = KEEP.items[step].focus; keepFocus(el, fx, fy, REDUCE ? 1 : z); }
+  else keepFocus(el, 0.5, 0.5, 1);
+}
+
 /* ---------- input ---------- */
 let downAt = 0, holdTimer = 0, held = false;
 stage.addEventListener('pointerdown', e => {
-  if (e.target.closest('button') || scenes[idx].kind === 'ascii') return;
+  if (e.target.closest('button') || scenes[idx].kind === 'ascii' || scenes[idx].kind === 'keep') return;
   downAt = performance.now(); held = false;
   holdTimer = setTimeout(() => { if (!paused){ held = true; setPaused(true); } }, 280);
 });
 stage.addEventListener('pointerup', e => {
-  if (e.target.closest('button') || scenes[idx].kind === 'ascii') return;
+  if (e.target.closest('button') || scenes[idx].kind === 'ascii' || scenes[idx].kind === 'keep') return;
   clearTimeout(holdTimer);
   if (held){ held = false; setPaused(false); return; }
   if (performance.now() - downAt > 600) return;
@@ -1228,6 +1341,7 @@ addEventListener('keydown', e => {
     else if (e.key === ' ' && e.target.tagName !== 'BUTTON'){ e.preventDefault(); burstAll(); }
     return;
   }
+  if (scenes[idx].kind === 'keep'){ if (e.key === 'ArrowLeft') go(idx - 1); return; }
   if (e.key === 'ArrowRight') go(idx + 1);
   else if (e.key === 'ArrowLeft') go(idx - 1);
   else if (e.key === ' ' && !(e.target.tagName === 'BUTTON')){ e.preventDefault(); setPaused(!paused); }
