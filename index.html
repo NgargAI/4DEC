@@ -940,8 +940,8 @@ async function startHands(){
   if (!hand.lm){
     setHandBtn('Hand tracking load ho raha hai…');
     try {
-      const vision = await import(new URL('mediapipe/vision_bundle.mjs', location.href).href);
-      const files = await vision.FilesetResolver.forVisionTasks(new URL('mediapipe/wasm', location.href).href);
+      const vision = await import(new URL('mediapipe/vision_bundle.mjs', document.baseURI).href);
+      const files = await vision.FilesetResolver.forVisionTasks(new URL('mediapipe/wasm', document.baseURI).href);
       const opts = delegate => ({baseOptions: {modelAssetPath: MODEL_URL, delegate}, runningMode: 'VIDEO', numHands: 2,
         minHandDetectionConfidence: 0.5, minHandPresenceConfidence: 0.5, minTrackingConfidence: 0.5});
       try { hand.lm = await vision.HandLandmarker.createFromOptions(files, opts('GPU')); }
