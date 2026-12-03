@@ -286,12 +286,12 @@ const STORY = {
     {n: 1, title: 'Best Friends', sub: 'where it all began', theme: 'sun',
      outro: 'Best friends, before anything else.',
      slides: [
-       {src: 'img/bf1.jpg', w: 455, h: 447, cap: 'It started with two hands and one silly idea.'},
-       {src: 'img/bf2.jpg', w: 1276, h: 717, cap: 'Us, the whole gang, and way too many snacks.'},
-       {src: 'img/bf3.jpg', w: 1400, h: 788, cap: 'Every little surprise, wrapped with so much love.'},
-       {src: 'img/bf4.jpg', w: 787, h: 1400, cap: 'Tying your laces, because you would trip otherwise.'},
-       {src: 'img/bf5.jpg', w: 1400, h: 788, cap: 'Matching evil eyes, keeping each other safe.'},
-       {src: 'img/bf6.jpg', w: 788, h: 1400, cap: 'My favourite place has always been right here.'}
+       {src: 'img/bf1.jpg', w: 455, h: 447, cap: 'Ye sab cheezein bhi mujhe cringe lagti thi, but tere liye toh inse bhi pyaar ho gaya tha mujhe.'},
+       {src: 'img/bf2.jpg', w: 1276, h: 717, cap: 'Sundar toh tu hamesha se hi thi, chahe woh group photo ho ya solo photo. Har photo mein tera best lagna was permanent.'},
+       {src: 'img/bf3.jpg', w: 1400, h: 788, cap: '4 September aur first hug. Gifts toh mujhe meri best friend ko dena bhi utna hi pasand tha, jitna meri girlfriend ko.'},
+       {src: 'img/bf4.jpg', w: 787, h: 1400, cap: 'Mere hote hue tu kabhi jhuke kisi ke saamne? Impossible.'},
+       {src: 'img/bf5.jpg', w: 1400, h: 788, cap: 'Best friend bracelet. Hamesha bacha leta hai mujhe sab cheez se, aaj bhi.'},
+       {src: 'img/bf6.jpg', w: 788, h: 1400, cap: 'Reel karke hi sahi, hug karne ka mauka toh mila tha mujhe tujhe.'}
      ]},
     {n: 2, title: 'More than friends', sub: 'when best friends became us', theme: 'rose', collage: 'heart',
      outro: 'And just like that, you became mine.',
@@ -360,7 +360,7 @@ const scenes = [{kind: 'title', theme: 'night', dur: 5200}, {kind: 'bday', theme
 for (const ch of STORY.chapters){
   scenes.push({kind: 'chapter', theme: ch.theme, dur: 4400, ch});
   if (ch.letter){ scenes.push({kind: 'letter', theme: ch.theme, dur: letterDur(ch.letter), ch}); continue; }
-  ch.slides.forEach((s, i) => scenes.push({kind: 'photo', theme: ch.theme, dur: 6600, ch, i}));
+  ch.slides.forEach((s, i) => scenes.push({kind: 'photo', theme: ch.theme, dur: Math.max(6600, 1000 + s.cap.length * 42 + 2800), ch, i}));
   scenes.push({kind: 'collage', theme: ch.theme, dur: 7000, ch});
 }
 const FIN = STORY.finale;
