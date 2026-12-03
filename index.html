@@ -81,7 +81,7 @@ figcaption .live{position:absolute;inset:12px 4px 14px}
 .sky.red{background:radial-gradient(120% 80% at 50% 38%,#e8304a 0%,#b8122f 34%,#7a0a1f 68%,#3c0410 100%)}
 .heartfield{position:absolute;inset:-60px;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M30 22c0-8-12-10-12 0 0 7 12 13 12 13s12-6 12-13c0-10-12-8-12 0z' fill='%23fff'/%3E%3Cpath d='M90 82c0-6-9-7.5-9 0 0 5 9 10 9 10s9-5 9-10c0-7.5-9-6-9 0z' fill='%23fff'/%3E%3Cpath d='M92 24c0-4-6-5-6 0 0 3.5 6 6.5 6 6.5s6-3 6-6.5c0-5-6-4-6 0z' fill='%23fff'/%3E%3Cpath d='M28 86c0-4-6-5-6 0 0 3.5 6 6.5 6 6.5s6-3 6-6.5c0-5-6-4-6 0z' fill='%23fff'/%3E%3C/svg%3E");animation:hdrift 24s linear infinite}
 @keyframes hdrift{to{transform:translate3d(120px,-120px,0)}}
-.bday{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(18px,4vh,40px) max(5vw,16px) clamp(16px,3vh,30px);opacity:0;transition:opacity 1s}
+.bday{touch-action:none;position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(18px,4vh,40px) max(5vw,16px) clamp(16px,3vh,30px);opacity:0;transition:opacity 1s}
 .bday.on{opacity:1}
 .bd-top{text-align:center;min-height:clamp(84px,14vh,150px)}
 .bd-k{margin:0;font:600 15px/1.3 Outfit,system-ui,sans-serif;color:rgba(255,235,238,.85)}
@@ -119,8 +119,14 @@ figcaption .live{position:absolute;inset:12px 4px 14px}
 .bd-blow.live{background:#fff;color:#b3122e;animation:breathe 1s ease-in-out infinite alternate}
 @keyframes breathe{to{transform:scale(1.05)}}
 .bd-sub{margin:8px 0 0;font-size:13px;color:rgba(255,235,238,.8)}
-.bday.wished .bd-btns,.bday.wished .bd-sub,.bday.cut .bd-prompt{display:none}
-.bd-card{margin:0 auto;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(8px);opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s;overflow:auto;overscroll-behavior:contain;text-align:left}
+.bd-meter{width:min(220px,60vw);height:6px;margin:10px auto 0;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;display:none}
+.bday.listening .bd-meter{display:block}
+.bd-meter i{display:block;height:100%;width:0;background:#fff;border-radius:3px;transition:width .08s}
+.bd-cutbtn{display:none;margin:12px auto 0}
+.bday.cutting .bd-cutbtn{display:inline-block}
+.bday.cutting .cake,.bday.cutting{cursor:crosshair}
+.bday.wished .bd-btns,.bday.wished .bd-sub,.bday.wished .bd-meter,.bday.cut .bd-prompt{display:none}
+.bd-card{touch-action:pan-y;margin:0 auto;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(8px);opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s;overflow:auto;overscroll-behavior:contain;text-align:left}
 .bd-card.on{opacity:1;transform:none}
 .bd-card.scrolly{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}
 .bd-card[hidden],.bd-next[hidden]{display:none}
@@ -135,6 +141,26 @@ figcaption .live{position:absolute;inset:12px 4px 14px}
 .bday.celebrate .bd-card{flex:0 1 auto;min-height:0;width:100%}
 .confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 @media(prefers-reduced-motion:reduce){.heartfield{animation:none}.cake .flame{animation:none}.cake.reveal .surprise{animation:none}}
+.sky.love{background:radial-gradient(120% 90% at 50% 45%,#ff5a78 0%,#e0234f 30%,#9c1038 64%,#4d0620 100%)}
+.closing{position:absolute;inset:0;z-index:4;opacity:0;transition:opacity 1.2s;overflow:hidden}
+.closing.on{opacity:1}
+.hearts3{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cl-msg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.55em;padding:clamp(20px,5vh,56px) max(6vw,20px);text-align:center;font:400 clamp(16px,4.3vw,24px)/1.45 Kalam,cursive;color:#fff;transition:opacity 1.2s,transform 1.2s}
+.cl-msg p{margin:0;max-width:620px;opacity:0;transform:translateY(10px);filter:blur(5px);transition:opacity 1.3s,transform 1.3s,filter 1.3s;text-shadow:0 2px 16px rgba(110,0,35,.75)}
+.cl-msg p.on{opacity:1;transform:none;filter:none}
+.cl-msg p:first-child{font:600 italic clamp(24px,6.4vw,40px)/1.15 Fraunces,Georgia,serif}
+.closing.final .cl-msg{opacity:0;transform:translateY(-24px);pointer-events:none}
+.cl-final{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;opacity:0;pointer-events:none;transition:opacity 1.4s .4s}
+.closing.final .cl-final{opacity:1;pointer-events:auto}
+.cl-final h2{margin:0;display:flex;flex-direction:column;align-items:center;line-height:1;text-shadow:0 0 20px rgba(255,190,210,.9),0 0 60px rgba(255,60,110,.8)}
+.cl-final .hb2{font:400 clamp(46px,13vw,110px)/1.05 'Great Vibes',cursive;color:#fff}
+.cl-final .baby{font:700 clamp(42px,12vw,96px)/1.05 Outfit,system-ui,sans-serif;letter-spacing:.06em;color:#fff;margin-top:6px}
+.cl-hearts{margin:14px 0 0;font-size:clamp(20px,5.4vw,30px);letter-spacing:2px}
+.cl-hearts span{display:inline-block;opacity:0;transform:scale(0)}
+.closing.final .cl-hearts span{animation:hpop .6s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes hpop{to{opacity:1;transform:none}}
+.cl-final .again{margin-top:22px}
+#stage.paused .cl-hearts span{animation-play-state:paused}
 .sky.velvet{background:radial-gradient(110% 75% at 50% 28%,#5a1a3c 0%,#33102a 42%,#170610 78%,#0d0309 100%)}
 .keep{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;padding:clamp(18px,4vh,40px) max(5vw,16px) clamp(14px,3vh,28px);gap:clamp(10px,2.2vh,22px);opacity:0;transition:opacity 1s}
 .keep.on{opacity:1}
@@ -226,6 +252,7 @@ figcaption .live{position:absolute;inset:12px 4px 14px}
   <div class="sky pink" data-t="pink"></div>
   <div class="sky velvet" data-t="velvet"></div>
   <div class="sky red" data-t="red"><div class="heartfield"></div></div>
+  <div class="sky love" data-t="love"><div class="heartfield"></div></div>
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="grain"></div>
   <div class="top off" id="top">
@@ -391,6 +418,7 @@ scenes.push({kind: 'chapter', theme: FIN.theme, dur: 4400, ch: FIN});
 scenes.push({kind: 'letter', theme: FIN.theme, dur: letterDur(FIN.letter), ch: FIN});
 scenes.push({kind: 'ascii', theme: FIN.theme, dur: Infinity, ch: FIN});
 scenes.push({kind: 'keep', theme: 'velvet', dur: Infinity});
+scenes.push({kind: 'close', theme: 'love', dur: Infinity});
 { const im = new Image(); im.src = KEEP.src; }
 
 for (const ch of STORY.chapters) for (const s of (ch.slides || [ch.letter])){ const im = new Image(); im.src = s.src; }
@@ -624,6 +652,7 @@ function go(n){
   if (sc.kind !== 'letter' && letterEl){ const old = letterEl; letterEl = null; old.style.opacity = 0; setTimeout(() => old.remove(), 800); }
   if (prev && prev.kind === 'ascii' && sc.kind !== 'ascii') leaveAscii();
   if (sc.kind !== 'bday' && bdayEl) leaveBday();
+  if (sc.kind !== 'close' && closeEl) leaveClose();
   if (sc.kind !== 'keep' && keepEl){ const old = keepEl; keepEl = null; old.classList.remove('on'); setTimeout(() => old.remove(), 900); }
 
   if (sc.kind === 'title'){
@@ -646,6 +675,7 @@ function go(n){
   else if (sc.kind === 'ascii'){ hideCard(); enterAscii(); }
   else if (sc.kind === 'keep'){ hideCard(); enterKeep(); }
   else if (sc.kind === 'bday'){ hideCard(); enterBday(); }
+  else if (sc.kind === 'close'){ hideCard(); enterClose(); }
   paintBars();
 }
 
@@ -680,18 +710,19 @@ function tick(now){
   if (idx >= 0 && scenes[idx].kind === 'ascii') asciiFrame(now);
   if (idx >= 0 && scenes[idx].kind === 'keep' && !paused) keepFrame();
   if (idx >= 0 && scenes[idx].kind === 'bday') bdayFrame(now);
+  if (idx >= 0 && scenes[idx].kind === 'close') closeFrame(now);
   requestAnimationFrame(tick);
 }
 
 /* ---------- background lights ---------- */
 const ctx = cv.getContext('2d');
 let parts = [], pal = ['255,236,210'], dpr = 1, fall = false;
-const PALS = {night: ['200,190,255', '255,230,250', '160,170,255'], sun: ['255,226,170', '255,190,160', '255,240,220', '255,170,190'], rose: ['255,200,220', '255,160,200', '255,235,240'], blue: ['190,215,255', '220,235,255', '160,190,240'], pink: ['255,255,255', '255,214,232', '255,170,205', '255,230,240'], velvet: ['255,214,150', '255,236,200', '255,190,130', '255,200,210'], red: ['255,255,255', '255,190,200', '255,120,140', '255,215,170']};
+const PALS = {night: ['200,190,255', '255,230,250', '160,170,255'], sun: ['255,226,170', '255,190,160', '255,240,220', '255,170,190'], rose: ['255,200,220', '255,160,200', '255,235,240'], blue: ['190,215,255', '220,235,255', '160,190,240'], pink: ['255,255,255', '255,214,232', '255,170,205', '255,230,240'], velvet: ['255,214,150', '255,236,200', '255,190,130', '255,200,210'], red: ['255,255,255', '255,190,200', '255,120,140', '255,215,170'], love: ['255,255,255', '255,205,220', '255,150,175', '255,225,235']};
 function setPalette(t){ pal = PALS[t] || PALS.night; fall = t === 'blue'; }
 function spawn(p, anywhere){
   p.x = Math.random(); p.y = anywhere ? Math.random() : fall ? -0.08 : 1.08;
   p.r = rand(4, 34); p.vy = rand(0.008, 0.03) * (REDUCE ? 0 : 1); p.vx = rand(-0.006, 0.006) * (REDUCE ? 0 : 1);
-  p.a = rand(0.08, 0.32); p.c = pal[(Math.random() * pal.length) | 0]; p.heart = Math.random() < (fall ? 0.05 : pal === PALS.red ? 0.7 : pal === PALS.pink ? 0.42 : 0.12); p.ph = rand(0, 6.28);
+  p.a = rand(0.08, 0.32); p.c = pal[(Math.random() * pal.length) | 0]; p.heart = Math.random() < (fall ? 0.05 : pal === PALS.love ? 0.9 : pal === PALS.red ? 0.7 : pal === PALS.pink ? 0.42 : 0.12); p.ph = rand(0, 6.28);
   return p;
 }
 function resizeBg(){
@@ -1415,6 +1446,8 @@ function enterBday(){
       <p class="bd-prompt"></p>
       <div class="bd-btns"><button type="button" class="pill solid bd-blow">🌬️ Blow into your mic</button></div>
       <p class="bd-sub">or tap each flame</p>
+      <div class="bd-meter" aria-hidden="true"><i></i></div>
+      <button type="button" class="pill solid bd-cutbtn">\u2702\ufe0f Tap to cut the cake</button>
       <div class="bd-card" hidden><div class="bd-para"></div></div>
       <button type="button" class="again bd-next" hidden></button>
     </div>
@@ -1434,23 +1467,31 @@ function enterBday(){
   }));
   el.querySelector('.bd-blow').addEventListener('click', e => { e.stopPropagation(); startMic(); });
   el.querySelector('.bd-next').addEventListener('click', e => { e.stopPropagation(); go(idx + 1); });
-  // swipe to cut
+  // swipe to cut: the stroke can start anywhere on the screen, with a finger or a mouse
   const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y]; };
-  svg.addEventListener('pointerdown', e => {
-    if (bd.step !== 1) return;
-    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+  el.addEventListener('pointerdown', e => {
+    if (!bd || e.target.closest('button') || e.target.closest('.hit') || e.target.closest('.bd-card')) return;
+    if (bd.step !== 1){
+      if (bd.step === 0) bd.swipeHint = true;
+      return;
+    }
+    try { el.setPointerCapture(e.pointerId); } catch (_) {}
     bd.cutting = true; bd.trail = [pt(e)]; drawTrail(); bd.last = performance.now();
   });
-  svg.addEventListener('pointermove', e => { if (bd.cutting){ bd.trail.push(pt(e)); if (bd.trail.length > 60) bd.trail.shift(); drawTrail(); } });
+  el.addEventListener('pointermove', e => {
+    if (!bd || !bd.cutting) return;
+    bd.trail.push(pt(e)); if (bd.trail.length > 80) bd.trail.shift(); drawTrail();
+    if (crossesCake(bd.trail)){ bd.cutting = false; cutAlong(bd.trail); }
+  });
   const end = () => {
-    if (!bd.cutting) return;
+    if (!bd || !bd.cutting) return;
     bd.cutting = false;
-    const a = bd.trail[0], b = bd.trail[bd.trail.length - 1];
-    if (a && b && tryCut(a, b)) return;
+    if (bd.trail.length > 1 && crossesCake(bd.trail, true)){ cutAlong(bd.trail); return; }
     bd.trail = []; drawTrail();
-    if (a && b) bdayEl.querySelector('.bd-prompt').textContent = 'Swipe all the way across the cake ✂️';
+    bdayEl.querySelector('.bd-prompt').textContent = 'Swipe right through the cake \u2702\ufe0f (or tap the button)';
   };
-  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.querySelector('.bd-cutbtn').addEventListener('click', e => { e.stopPropagation(); if (bd && bd.step === 1){ bd.last = performance.now(); autoCut(); } });
   const cv2 = el.querySelector('.confetti');
   const r = Math.min(devicePixelRatio || 1, 2); cv2.width = innerWidth * r; cv2.height = innerHeight * r;
   requestAnimationFrame(() => el.classList.add('on'));
@@ -1482,37 +1523,62 @@ function toCutStep(){
   bdayEl.querySelector('.bd-title').textContent = BDAY.cutTitle;
   bdayEl.querySelector('.bd-prompt').textContent = BDAY.cutPrompt;
 }
-async function startMic(){
-  if (!bd || bd.mic || bd.step !== 0) return;
+function startMic(){
+  if (!bd || bd.mic || bd.starting || bd.step !== 0) return;
   const btn = bdayEl.querySelector('.bd-blow');
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.isSecureContext){
     btn.textContent = 'Mic not available here, tap the flames'; return;
   }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
-    const ac = new (window.AudioContext || window.webkitAudioContext)();
-    const an = ac.createAnalyser(); an.fftSize = 1024;
+  // create and resume the audio context inside the tap itself, otherwise phones keep it paused and it hears nothing
+  let ac = null;
+  try { ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.resume) ac.resume(); } catch (_) {}
+  bd.starting = true; btn.textContent = 'Allow the mic\u2026';
+  navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}).then(stream => {
+    if (!bd || bd.step !== 0){ stream.getTracks().forEach(t => t.stop()); return; }
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended' && ac.resume) ac.resume();
+    const an = ac.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = 0.15;
     ac.createMediaStreamSource(stream).connect(an);
-    bd.mic = {stream, ac, an, buf: new Float32Array(an.fftSize), hot: 0, lastBlow: 0};
-    btn.textContent = 'Listening… blow now!'; btn.classList.add('live');
-  } catch (_){
+    bd.mic = {stream, ac, an, buf: new Float32Array(an.fftSize), fbuf: new Uint8Array(an.frequencyBinCount), hot: 0, lastBlow: 0, t0: performance.now(), floor: 0, n: 0};
+    bd.starting = false; bd.last = performance.now();
+    btn.textContent = 'Listening\u2026 blow now! \ud83c\udf2c\ufe0f'; btn.classList.add('live');
+    bdayEl.classList.add('listening');
+  }).catch(() => {
+    if (!bd) return;
+    bd.starting = false;
+    if (ac) try { ac.close(); } catch (_) {}
     btn.textContent = 'Mic blocked, tap the flames instead';
-  }
+  });
 }
 function stopMic(){
   if (bd && bd.mic){ bd.mic.stream.getTracks().forEach(t => t.stop()); try { bd.mic.ac.close(); } catch (_) {} bd.mic = null; }
+  if (bdayEl) bdayEl.classList.remove('listening');
 }
 function drawTrail(){
   const p = bdayEl && bdayEl.querySelector('.trail'); if (!p) return;
   p.setAttribute('d', bd.trail.length ? 'M' + bd.trail.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('L') : '');
   p.style.opacity = 1;
 }
-function tryCut(a, b){
-  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
-  if (len < 130) return false;
-  const cx = 200, cy = 262, dist = Math.abs((cx - a[0]) * dy - (cy - a[1]) * dx) / len;
-  if (dist > 120) return false;
-  cutCake(a, b); return true;
+// does the stroke pass through the cake? (the cake body is roughly the box x 50-350, y 160-370 in the drawing)
+function crossesCake(tr, ending){
+  if (tr.length < 2) return false;
+  const inside = q => q[0] > 50 && q[0] < 350 && q[1] > 150 && q[1] < 370;
+  let first = -1, last = -1;
+  tr.forEach((q, i) => { if (inside(q)){ if (first < 0) first = i; last = i; } });
+  const a = tr[0], b = tr[tr.length - 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  // went all the way across: entered the cake and came out the other side
+  if (first > 0 && last < tr.length - 1 && len > 90) return true;
+  // or, when lifting the finger, a clear stroke over the cake
+  if (ending && first >= 0 && len > 70){
+    const c = [200, 262], dx = b[0] - a[0], dy = b[1] - a[1];
+    return Math.abs((c[0] - a[0]) * dy - (c[1] - a[1]) * dx) / len < 150;
+  }
+  return false;
+}
+function cutAlong(tr){
+  let a = tr[0], b = tr[tr.length - 1];
+  if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1){ a = [110, 128]; b = [300, 372]; }
+  cutCake(a, b);
 }
 function cutCake(a, b){
   if (!bdayEl || bd.step !== 1) return;
@@ -1583,19 +1649,29 @@ function popConfetti(){
 }
 function bdayFrame(now){
   if (!bd || !bdayEl) return;
-  // the mic: a strong, sustained breath blows candles out one after another
+  // the mic: even a gentle breath counts. It learns the room's background noise for half a second,
+  // then a breath louder than that (or the low rumble a breath makes on the mic) blows candles out
   if (bd.mic && bd.step === 0){
-    const m = bd.mic; m.an.getFloatTimeDomainData(m.buf);
+    const m = bd.mic;
+    m.an.getFloatTimeDomainData(m.buf); m.an.getByteFrequencyData(m.fbuf);
     let sum = 0; for (let k = 0; k < m.buf.length; k++) sum += m.buf[k] * m.buf[k];
     const rms = Math.sqrt(sum / m.buf.length);
-    m.hot = rms > 0.09 ? m.hot + 1 : Math.max(0, m.hot - 1);
-    if (m.hot > 3 && now - m.lastBlow > 140){
-      m.lastBlow = now; gust();
-      const left = [...bdayEl.querySelectorAll('.whole .candle:not(.out)')];
-      if (left.length) blowCandle(+left[(Math.random() * left.length) | 0].dataset.i);
-      bd.last = now;
+    let low = 0; for (let k = 1; k <= 8; k++) low += m.fbuf[k]; low /= 8;
+    if (now - m.t0 < 500){ m.floor = Math.max(m.floor, rms); m.lowFloor = Math.max(m.lowFloor || 0, low); }
+    else {
+      const thr = Math.max(0.012, m.floor * 1.8), lowThr = Math.max(95, (m.lowFloor || 0) + 25);
+      const level = Math.max(rms / thr, low / lowThr);
+      const meter = bdayEl.querySelector('.bd-meter i'); if (meter) meter.style.width = Math.min(100, level * 60) + '%';
+      m.hot = level > 1 ? m.hot + 1 : Math.max(0, m.hot - 1);
+      if (m.hot >= 2 && now - m.lastBlow > 90){
+        m.lastBlow = now; gust(); bd.last = now;
+        const left = [...bdayEl.querySelectorAll('.whole .candle:not(.out)')];
+        const k = level > 2 ? 2 : 1;
+        for (let j = 0; j < k && left.length; j++) blowCandle(+left.splice((Math.random() * left.length) | 0, 1)[0].dataset.i);
+      }
     }
   }
+  if (bd.swipeHint && bd.step === 0){ bd.swipeHint = false; bdayEl.querySelector('.bd-prompt').textContent = 'Blow out the candles first \ud83d\udd6f\ufe0f then you can cut it'; }
   // if she just watches, the story does it for her
   if (bd.step === 0 && !bd.mic && now - bd.last > 9000){
     bd.last = now; gust();
@@ -1616,6 +1692,86 @@ function bdayFrame(now){
       else c.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
       c.restore();
     }
+  }
+}
+
+/* ---------- the last page: a sky full of hearts ---------- */
+const CLOSE = {
+  lines: [
+    'Wishing you a very happy birthday.',
+    'Ab I don’t know hum kab milenge, ya kab saath honge dobara se…',
+    'but jitna bhi distance hai humare beech mein, maybe woh kabhi humare heart to heart waale connection ko separate nahi kar paayega.',
+    'Bola tha ki long distance maintain karenge, but nahi ho paaya, right? So koi baat nahi.',
+    'You know na ki mujhe marks kaafi pasand hain. So I wanted ki tu mere liye achhi cheezein laaiyo, har baar.',
+    'Aur hamesha dost ban ke rahenge.',
+    'Bas itna hi kehna tha.',
+    'Wishing you many happy returns of the day. I hope tujhe ye chhota sa effort mera pasand aaya hoga.'
+  ],
+  final: ['Happy Birthday…', 'BABY'],
+  hearts: '❤️'.repeat(10)
+};
+let closeEl = null, cl = null;
+function enterClose(){
+  if (closeEl) closeEl.remove();
+  const el = document.createElement('section'); el.className = 'closing'; el.setAttribute('aria-label', 'Happy birthday');
+  const cv3 = document.createElement('canvas'); cv3.className = 'hearts3'; cv3.setAttribute('aria-hidden', 'true');
+  const msg = document.createElement('div'); msg.className = 'cl-msg';
+  CLOSE.lines.forEach(t => { const p = document.createElement('p'); p.textContent = t; msg.appendChild(p); });
+  const fin = document.createElement('div'); fin.className = 'cl-final';
+  const h = document.createElement('h2');
+  CLOSE.final.forEach((t, i) => { const sp = document.createElement('span'); sp.textContent = t; sp.className = i ? 'baby' : 'hb2'; h.appendChild(sp); });
+  const hearts = document.createElement('p'); hearts.className = 'cl-hearts';
+  [...CLOSE.hearts.matchAll(/❤️/g)].forEach((m, i) => { const sp = document.createElement('span'); sp.textContent = m[0]; sp.style.animationDelay = (900 + i * 110) + 'ms'; hearts.appendChild(sp); });
+  const again = document.createElement('button'); again.type = 'button'; again.className = 'again'; again.textContent = 'Play our story again';
+  again.addEventListener('click', e => { e.stopPropagation(); clearTable(); barsFor = null; go(0); });
+  fin.append(h, hearts, again);
+  el.append(cv3, msg, fin);
+  stage.appendChild(el);
+  closeEl = el;
+  const r = Math.min(devicePixelRatio || 1, 2); cv3.width = innerWidth * r; cv3.height = innerHeight * r;
+  const N = REDUCE ? 60 : 150, cols = ['#ffffff', '#ffd1dc', '#ff8fab', '#ff4d6d', '#ffb3c6'];
+  cl = {t0: performance.now(), r, phase: 0, hearts: [], bursts: []};
+  for (let k = 0; k < N; k++) cl.hearts.push({x: Math.random() * innerWidth, y: innerHeight * (0.2 + Math.random() * 1.0), vx: (Math.random() - 0.5) * 0.4,
+    vy: -(0.3 + Math.random() * 0.9), s: 8 + Math.random() * 18, c: cols[k % cols.length], a: 0.35 + Math.random() * 0.5, w: Math.random() * 6.28, k});
+  el.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    for (let k = 0; k < 16; k++){ const an = Math.random() * 6.283, sp = 2 + Math.random() * 5;
+      cl.bursts.push({x: e.clientX, y: e.clientY, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 2, s: 10 + Math.random() * 16, c: cols[k % cols.length], life: 0}); }
+  });
+  requestAnimationFrame(() => el.classList.add('on'));
+}
+function leaveClose(){
+  const old = closeEl; closeEl = null; cl = null;
+  if (old){ old.classList.remove('on'); setTimeout(() => old.remove(), 900); }
+}
+function closeFrame(now){
+  const el = closeEl; if (!el || !cl) return;
+  const t = now - cl.t0;
+  const n = CLOSE.lines.length, START = 900, EACH = REDUCE ? 400 : 2700, FINAL = START + n * EACH + 2200;
+  el.querySelectorAll('.cl-msg p').forEach((p, i) => p.classList.toggle('on', t > START + i * EACH));
+  if (t > FINAL && cl.phase === 0){ cl.phase = 1; cl.phaseT = now; el.classList.add('final'); }
+  // hearts: floating upward, then gathering into one big beating heart around the final words
+  const c = el.querySelector('.hearts3').getContext('2d'), W = innerWidth, H = innerHeight;
+  c.setTransform(cl.r, 0, 0, cl.r, 0, 0); c.clearRect(0, 0, W, H);
+  const size = Math.min(W * 0.92 / 32, H * 0.62 / 29), cx = W / 2, cy = H * 0.47;
+  const beat = cl.phase ? 1 + 0.045 * Math.max(0, Math.sin((now - cl.phaseT) / 1000 * Math.PI * 2 * 1.1)) ** 8 * 3 : 1;
+  const N = cl.hearts.length;
+  for (const h of cl.hearts){
+    if (cl.phase === 1){
+      const th = h.k / N * Math.PI * 2, st = Math.sin(th);
+      const tx = cx + 16 * st * st * st * size * beat, ty = cy - (13 * Math.cos(th) - 5 * Math.cos(2 * th) - 2 * Math.cos(3 * th) - Math.cos(4 * th)) * size * beat - size * 2;
+      h.x += (tx - h.x) * 0.06; h.y += (ty - h.y) * 0.06; h.a += (0.95 - h.a) * 0.05;
+    } else {
+      h.w += 0.02; h.x += h.vx + Math.sin(h.w) * 0.3; h.y += h.vy;
+      if (h.y < -30){ h.y = H + 30; h.x = Math.random() * W; }
+    }
+    c.save(); c.globalAlpha = Math.min(1, h.a); c.fillStyle = h.c; c.translate(h.x, h.y);
+    c.fill(new Path2D(heartD(0, -h.s / 2, h.s))); c.restore();
+  }
+  cl.bursts = cl.bursts.filter(b => b.life < 70);
+  for (const b of cl.bursts){
+    b.life++; b.vy += 0.12; b.x += b.vx; b.y += b.vy;
+    c.save(); c.globalAlpha = 1 - b.life / 70; c.fillStyle = b.c; c.translate(b.x, b.y); c.fill(new Path2D(heartD(0, -b.s / 2, b.s))); c.restore();
   }
 }
 
@@ -1650,8 +1806,8 @@ function enterKeep(){
   const fin = document.createElement('div'); fin.className = 'kend';
   const f1 = document.createElement('h3'); f1.textContent = KEEP.end[0];
   const f2 = document.createElement('p'); f2.textContent = KEEP.end[1];
-  const again = document.createElement('button'); again.type = 'button'; again.className = 'again'; again.textContent = 'Play our story again';
-  again.addEventListener('click', e => { e.stopPropagation(); clearTable(); barsFor = null; go(0); });
+  const again = document.createElement('button'); again.type = 'button'; again.className = 'again'; again.textContent = 'Continue \u2192';
+  again.addEventListener('click', e => { e.stopPropagation(); go(idx + 1); });
   fin.append(f1, f2, again); kt.appendChild(fin);
   main.append(box, kt);
   el.append(head, main);
@@ -1672,6 +1828,7 @@ function keepFrame(){
   const el = keepEl; if (!el) return;
   const t = elapsed, n = KEEP.items.length, START = REDUCE ? 400 : 3200, EACH = 5200;
   let step = t < 700 ? -2 : t < START ? -1 : Math.min(n, Math.floor((t - START) / EACH));
+  if (step === n && t > START + n * EACH + 9000 && !el._left){ el._left = true; go(idx + 1); return; }
   if (step === el._step) return;
   el._step = step;
   el.querySelector('.kbox').classList.toggle('on', step >= -1);
@@ -1685,12 +1842,12 @@ function keepFrame(){
 /* ---------- input ---------- */
 let downAt = 0, holdTimer = 0, held = false;
 stage.addEventListener('pointerdown', e => {
-  if (e.target.closest('button') || ['ascii', 'keep', 'bday'].includes(scenes[idx].kind)) return;
+  if (e.target.closest('button') || ['ascii', 'keep', 'bday', 'close'].includes(scenes[idx].kind)) return;
   downAt = performance.now(); held = false;
   holdTimer = setTimeout(() => { if (!paused){ held = true; setPaused(true); } }, 280);
 });
 stage.addEventListener('pointerup', e => {
-  if (e.target.closest('button') || ['ascii', 'keep', 'bday'].includes(scenes[idx].kind)) return;
+  if (e.target.closest('button') || ['ascii', 'keep', 'bday', 'close'].includes(scenes[idx].kind)) return;
   clearTimeout(holdTimer);
   if (held){ held = false; setPaused(false); return; }
   if (performance.now() - downAt > 600) return;
@@ -1706,6 +1863,7 @@ addEventListener('keydown', e => {
   }
   if (scenes[idx].kind === 'keep'){ if (e.key === 'ArrowLeft') go(idx - 1); return; }
   if (scenes[idx].kind === 'bday'){ if (e.key === 'ArrowLeft') go(idx - 1); else if (e.key === 'ArrowRight') go(idx + 1); return; }
+  if (scenes[idx].kind === 'close'){ if (e.key === 'ArrowLeft') go(idx - 1); return; }
   if (e.key === 'ArrowRight') go(idx + 1);
   else if (e.key === 'ArrowLeft') go(idx - 1);
   else if (e.key === ' ' && !(e.target.tagName === 'BUTTON')){ e.preventDefault(); setPaused(!paused); }
