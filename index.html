@@ -92,7 +92,8 @@ figcaption .live{position:absolute;inset:12px 4px 14px}
 @keyframes hbpop{to{opacity:1;transform:none}}
 .bd-stage{flex:1;min-height:0;width:100%;display:grid;place-items:center;transition:flex .9s}
 .cake{height:min(46vh,92vw,520px);width:auto;overflow:visible;touch-action:none;transition:height 1s cubic-bezier(.2,.8,.2,1)}
-.bday.celebrate .cake{height:min(30vh,70vw,360px)}
+.bday.celebrate .cake{height:min(24vh,60vw,300px)}
+.bday.celebrate .bd-top{min-height:0}
 .cake .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .1s ease-in-out infinite alternate}
 @keyframes flick{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.9,1.1) rotate(2.5deg)}}
 .cake .glow{animation:gpulse 1.3s ease-in-out infinite alternate}
@@ -119,11 +120,19 @@ figcaption .live{position:absolute;inset:12px 4px 14px}
 @keyframes breathe{to{transform:scale(1.05)}}
 .bd-sub{margin:8px 0 0;font-size:13px;color:rgba(255,235,238,.8)}
 .bday.wished .bd-btns,.bday.wished .bd-sub,.bday.cut .bd-prompt{display:none}
-.bd-card{margin:0 auto;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(8px);opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s;max-height:40vh;overflow:auto}
+.bd-card{margin:0 auto;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(8px);opacity:0;transform:translateY(16px);transition:opacity 1.2s,transform 1.2s;overflow:auto;overscroll-behavior:contain;text-align:left}
 .bd-card.on{opacity:1;transform:none}
-.bd-card[hidden]{display:none}
-.bd-para{margin:0;font:400 clamp(16px,4.2vw,21px)/1.45 Kalam,cursive;color:#fff}
-.bd-card .again{margin-top:14px;color:#a3102b}
+.bd-card.scrolly{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}
+.bd-card[hidden],.bd-next[hidden]{display:none}
+.bd-para{font:400 clamp(15.5px,4vw,20px)/1.48 Kalam,cursive;color:#fff}
+.bd-para p{margin:0 0 .6em}
+.bd-para p:first-child{font-weight:700;font-size:1.15em}
+.bd-para p:last-child{margin-bottom:0}
+.bd-next{margin:12px auto 0;color:#a3102b;opacity:0;transition:opacity 1s .6s}
+.bd-next.on{opacity:1}
+.bday.celebrate .bd-stage{flex:0 0 auto}
+.bday.celebrate .bd-bottom{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:10px}
+.bday.celebrate .bd-card{flex:0 1 auto;min-height:0;width:100%}
 .confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 @media(prefers-reduced-motion:reduce){.heartfield{animation:none}.cake .flame{animation:none}.cake.reveal .surprise{animation:none}}
 .sky.velvet{background:radial-gradient(110% 75% at 50% 28%,#5a1a3c 0%,#33102a 42%,#170610 78%,#0d0309 100%)}
@@ -1317,7 +1326,14 @@ const BDAY = {
   cutPrompt: 'Swipe across the cake with your finger.',
   title: 'Happy Birthday',
   // draft message, to be replaced with his own paragraph
-  para: 'Happy birthday to the girl who made ordinary days feel like celebrations. Today isn’t just the day you were born; it’s the day the world got a little softer and a lot brighter. Wherever life takes us, I will always wish you the biggest smiles, the warmest hugs, and every little thing your heart wants. Stay exactly as wonderful as you are. ❤️',
+  para: [
+    'First of all, happy birthday Harliv! \u2764\uFE0F',
+    'I wanted ki is time hum bilkul saath hote, but due to some circumstances hum saath nahi ho sake, right? Toh what I wanted is ki tu apna birthday bahut achhe se celebrate kare, bahut khush rahe aur hamesha hansti rahe.',
+    'Also, pichhle birthday pe bahut saare promises kiye the, woh mujhse poore nahi ho paaye. Pichhle saal 20 pages ka card banaya tha, toh is baar usse kuch zyada karna tha\u2026 toh hum tech mein ghus gaye. \uD83D\uDE04',
+    'So just wanted to wish you happy birthday once again. Achhe se celebrate karna hai ye din apna, bahut saara.',
+    'Aur jab tu is card ko aage aage karegi, toh uske andar ek Magic Hands ka option hai. I know tujhe nahi pata woh kya hota hai, toh main batata hoon: Magic Hands open karegi na, toh teri photos ke saath tu mouse ki jagah apne haathon se bhi khel sakti hai. \u2018Cause I know tujhe aisi chhoti chhoti aur nayi nayi cheezon se khelna kaafi pasand hai.',
+    'So khush rehna hamesha, aur dhyan rakhiyo apna. \u2764\uFE0F'
+  ],
   next: 'Continue our story →'
 };
 const CANDLES = [[128, 203], [164, 192], [200, 188], [236, 192], [272, 203]];
@@ -1399,7 +1415,8 @@ function enterBday(){
       <p class="bd-prompt"></p>
       <div class="bd-btns"><button type="button" class="pill solid bd-blow">🌬️ Blow into your mic</button></div>
       <p class="bd-sub">or tap each flame</p>
-      <div class="bd-card" hidden><p class="bd-para"></p><button type="button" class="again bd-next"></button></div>
+      <div class="bd-card" hidden><div class="bd-para"></div></div>
+      <button type="button" class="again bd-next" hidden></button>
     </div>
     <canvas class="confetti" aria-hidden="true"></canvas>`;
   stage.appendChild(el);
@@ -1407,7 +1424,8 @@ function enterBday(){
   el.querySelector('.bd-k').textContent = BDAY.kicker;
   el.querySelector('.bd-title').textContent = BDAY.wish;
   el.querySelector('.bd-prompt').textContent = BDAY.blowPrompt;
-  el.querySelector('.bd-para').textContent = BDAY.para;
+  const paraBox = el.querySelector('.bd-para');
+  for (const t of BDAY.para){ const p = document.createElement('p'); p.textContent = t; paraBox.appendChild(p); }
   el.querySelector('.bd-next').textContent = BDAY.next;
   bd = {step: 0, t0: performance.now(), last: performance.now(), out: 0, mic: null, trail: [], confetti: [], cutAt: 0, cutting: false};
   const svg = el.querySelector('.cake');
@@ -1532,8 +1550,13 @@ function cutCake(a, b){
   setTimeout(() => {
     if (!bdayEl) return;
     bdayEl.classList.add('celebrate');
-    const card = bdayEl.querySelector('.bd-card'); card.hidden = false;
-    requestAnimationFrame(() => card.classList.add('on'));
+    const card = bdayEl.querySelector('.bd-card'), nextBtn = bdayEl.querySelector('.bd-next');
+    card.hidden = false; nextBtn.hidden = false;
+    requestAnimationFrame(() => { card.classList.add('on'); nextBtn.classList.add('on'); card.classList.toggle('scrolly', card.scrollHeight > card.clientHeight + 4); });
+    // give her time to read: about 55 ms per letter, more whenever she scrolls or touches the message
+    bd.autoAt = performance.now() + 9000 + BDAY.para.join(' ').length * 55;
+    const keep = () => { if (bd) bd.autoAt = Math.max(bd.autoAt, performance.now() + 15000); card.classList.toggle('scrolly', card.scrollTop + card.clientHeight < card.scrollHeight - 4); };
+    card.addEventListener('scroll', keep, {passive: true}); card.addEventListener('pointerdown', keep);
   }, 2300);
 }
 function autoCut(){
@@ -1580,7 +1603,7 @@ function bdayFrame(now){
   }
   if (bd.step === 0 && bd.mic && now - bd.last > 14000){ bd.last = now; CANDLES.forEach((_, i) => setTimeout(() => { if (bd && bd.step === 0) blowCandle(i); }, i * 160)); }
   if (bd.step === 1 && !bd.cutting && now - bd.last > 8000){ bd.last = now; autoCut(); }
-  if (bd.step === 2 && now - bd.cutAt > 32000 && !paused) go(idx + 1);
+  if (bd.step === 2 && bd.autoAt && now > bd.autoAt && !paused) go(idx + 1);
   // confetti
   if (bd.confetti.length){
     const cv2 = bdayEl.querySelector('.confetti'), c = cv2.getContext('2d'), r = bd.cr || 1;
